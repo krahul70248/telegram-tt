@@ -25,7 +25,16 @@ export function areDeepEqual<T>(value1: T, value2: T): boolean {
       return false;
     }
 
-    return array1.every((member1, i) => areDeepEqual(member1, array2[i]));
+    for (let i = 0; i < array1.length; i++) {
+      const hasMember1 = Object.prototype.hasOwnProperty.call(array1, i);
+      const hasMember2 = Object.prototype.hasOwnProperty.call(array2, i);
+
+      if (hasMember1 !== hasMember2 || (hasMember1 && !areDeepEqual(array1[i], array2[i]))) {
+        return false;
+      }
+    }
+
+    return true;
   }
 
   const object1 = value1 as AnyLiteral;
