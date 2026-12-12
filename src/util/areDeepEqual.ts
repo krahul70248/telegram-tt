@@ -33,5 +33,6 @@ export function areDeepEqual<T>(value1: T, value2: T): boolean {
   const keys1 = Object.keys(object1);
 
   return keys1.length === Object.keys(object2).length
-    && keys1.every((key1) => areDeepEqual(object1[key1], object2[key1]));
+    && keys1.every((key1) => Object.prototype.propertyIsEnumerable.call(object2, key1)
+      && areDeepEqual(object1[key1], object2[key1]));
 }
