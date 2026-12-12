@@ -39,7 +39,7 @@ export function parseDateString(query = ''): string | undefined {
 
   if (matchNumberDate) {
     const [date, month, year] = query.split(/[./-]/).map(Number);
-    return !(year && year < MIN_SEARCH_YEAR) && isValidDate(date, month - 1, year || undefined)
+    return (year === undefined || year >= MIN_SEARCH_YEAR) && isValidDate(date, month - 1, year)
       ? `${year ? `${year}-` : ''}${String(month).padStart(2, '0')}-${String(date).padStart(2, '0')}`
       : undefined;
   }
@@ -59,7 +59,7 @@ export function timestampPlusDay(timestamp: number) {
 }
 
 function isValidDate(day: number, month: number, year = 2021): boolean {
-  if (month > (MONTHS_IN_YEAR - 1) || day > MAX_DAY_IN_MONTH) {
+  if (month < 0 || month >= MONTHS_IN_YEAR || day < 1 || day > MAX_DAY_IN_MONTH) {
     return false;
   }
   const date = new Date(year, month, day);
